@@ -48,7 +48,7 @@
   (none))
 
 (defun check-eco-summon-inputs ()
-  (when #|(and|# *target* #|(cpad-hold? 0 r1))|#
+  (when (and *target* (not (paused?)))#|(cpad-hold? 0 r1))|#
     (cond
       ((cpad-pressed? 0 up)
        (spawn-eco-at-jak (pickup-type eco-red)))
